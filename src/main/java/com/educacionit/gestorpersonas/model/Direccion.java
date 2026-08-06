@@ -5,7 +5,7 @@ public class Direccion { // INICIO CLASE DIRECCION;
     // ESTADO: ATRIBUTOS;
     private String calle;
     private String ciudad;
-    private String codigoPosta;
+    private String codigoPostal;
 
     // COMPORTAMIENTO: CONSTRUCTORES - MÉTODOS;
     // CONSTRUCTOR POR DEFECTO;
@@ -20,7 +20,7 @@ public class Direccion { // INICIO CLASE DIRECCION;
             String codigoPostal) {
         this.calle = calle;
         this.ciudad = ciudad;
-        this.codigoPosta = codigoPostal;
+        this.codigoPostal = codigoPostal;
     }
 
     // GETTERS Y SETTERS;
@@ -44,11 +44,21 @@ public class Direccion { // INICIO CLASE DIRECCION;
 
     // codigoPosta;
     public String getCodigoPostal() {
-        return this.codigoPosta;
+        return this.codigoPostal;
     }
 
     public void setCodigoPostal(String codigoPostal) {
-        this.codigoPosta = codigoPostal;
+        this.codigoPostal = codigoPostal;
+    }
+
+    // toString();
+    @Override
+    public String toString() {
+        return "Direccion{" +
+                "calle=" + calle +
+                ", ciudad=" + ciudad +
+                ", codigoPostal=" + codigoPostal +
+                '}';
     }
 
 } // FINAL CLASE DIRECCION;

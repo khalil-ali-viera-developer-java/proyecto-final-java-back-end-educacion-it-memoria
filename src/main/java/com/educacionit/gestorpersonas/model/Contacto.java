@@ -51,4 +51,14 @@ public class Contacto { // INICIO CLASE CONTACTO;
         this.email = email;
     }
 
+    // toString();
+    @Override
+    public String toString() {
+        return "Contacto{" +
+                "telefonoFijo=" + telefonoFijo +
+                ", telefonoCelular=" + telefonoCelular +
+                ", email=" + email +
+                '}';
+    }
+
 } // FINAL CLASE CONTACTO;

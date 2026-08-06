@@ -78,4 +78,16 @@ public class Dni { // INICIO CLASE DNI;
         this.fechaVencimiento = fechaVencimiento;
     }
 
+    // toString();
+    @Override
+    public String toString() {
+        return "Dni{" +
+                "foto=" + foto +
+                ", numeroDni=" + numeroDni +
+                ", numeroTramite=" + numeroTramite +
+                ", fechaEmision=" + fechaEmision +
+                ", fechaVencimiento=" + fechaVencimiento +
+                '}';
+    }
+
 } // FINAL CLASE DNI;

@@ -48,6 +48,23 @@ public class Persona { // INICIO CLASE PERSONA;
         this.direccion = direccion;
     }
 
+    public Persona(
+            Long id,
+            String nombre,
+            String apellido,
+            LocalDate fechaNacimiento,
+            Dni dni,
+            Contacto contacto,
+            Direccion direccion) {
+        this.id = id;
+        this.nombre = nombre;
+        this.apellido = apellido;
+        this.fechaNacimiento = fechaNacimiento;
+        this.dni = dni;
+        this.contacto = contacto;
+        this.direccion = direccion;
+    }
+
     // GETTERS Y SETTERS;
     // id;
     public Long getId() {
@@ -109,7 +126,7 @@ public class Persona { // INICIO CLASE PERSONA;
     }
 
     public void setDireccion(Direccion direccion) {
-
+        this.direccion = direccion;
     }
 
     // EQUALS(Object);
@@ -134,6 +151,20 @@ public class Persona { // INICIO CLASE PERSONA;
     @Override
     public int hashCode() {
         return Objects.hash(this.id);
+    }
+
+    // toString();
+    @Override
+    public String toString() {
+        return "Persona{" +
+                "id=" + id +
+                ", nombre=" + nombre +
+                ", apellido=" + apellido +
+                ", fechaNacimiento=" + fechaNacimiento +
+                ", dni=" + dni +
+                ", contacto=" + contacto +
+                ", direccion=" + direccion +
+                '}';
     }
 
 } // FINAL CLASE PERSONA;
