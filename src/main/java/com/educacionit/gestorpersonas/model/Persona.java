@@ -3,15 +3,6 @@ package com.educacionit.gestorpersonas.model;
 // IMPORTO LOCALDATE;
 import java.time.LocalDate;
 
-// IMPORTO DNI;
-import com.educacionit.gestorpersonas.model.Dni;
-
-// IMPORTO CONTACTO;
-import com.educacionit.gestorpersonas.model.Contacto;
-
-// IMPORTO DIRECCION;
-import com.educacionit.gestorpersonas.model.Direccion;
-
 // IMPORTO OBJECTS;
 import java.util.Objects;
 
