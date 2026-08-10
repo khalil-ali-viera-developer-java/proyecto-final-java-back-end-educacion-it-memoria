@@ -15,9 +15,13 @@ import com.educacionit.gestorpersonas.repository.PersonaRepository;
 // IMPORTO OPTIONAL;
 import java.util.Optional;
 
+// IMPORTO REPOSITORY;
+import org.springframework.stereotype.Repository;
+
 // IMPORTO OBJECTS;
 import java.util.Objects;
 
+@Repository
 public class PersonaRepositoryImpl implements PersonaRepository { // INICIO CLASE PERSONAREPOSITORYIMPL;
 
     // ESTADO: ATRIBUTOS;
