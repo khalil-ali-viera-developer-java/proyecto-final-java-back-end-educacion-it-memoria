@@ -6,6 +6,9 @@ import java.util.List;
 // IMPORTO PERSONA;
 import com.educacionit.gestorpersonas.model.Persona;
 
+// IMPORTO PERSONAINVALIDEXCEPTION;
+import com.educacionit.gestorpersonas.exception.PersonaInvalidException;
+
 // IMPORTO PERSONANOTFOUNDEXCEPTION;
 import com.educacionit.gestorpersonas.exception.PersonaNotFoundException;
 
