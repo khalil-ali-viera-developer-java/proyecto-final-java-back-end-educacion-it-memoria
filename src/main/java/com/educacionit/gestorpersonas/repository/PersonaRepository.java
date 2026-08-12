@@ -18,6 +18,9 @@ public interface PersonaRepository { // INICIO INTERFACE PERSONAREPOSITORY;
     // findById(ID);
     Optional<Persona> findByIdRepository(Long id);
 
+    // findByDni(DNI);
+    Optional<Persona> findByDniRepository(String dni);
+
     // save(ENTITY);
     Persona saveRepository(Persona persona);
 

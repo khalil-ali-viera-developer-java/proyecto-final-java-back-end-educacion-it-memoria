@@ -12,6 +12,9 @@ import com.educacionit.gestorpersonas.exception.PersonaInvalidException;
 // IMPORTO PERSONANOTFOUNDEXCEPTION;
 import com.educacionit.gestorpersonas.exception.PersonaNotFoundException;
 
+// IMPORTO PERSONAALREADYEXISTSEXCEPTION;
+import com.educacionit.gestorpersonas.exception.PersonaAlreadyExistsException;
+
 public interface PersonaService { // INICIO INTERFACE PERSONASERVICE;
 
     // MÉTODOS;
@@ -22,10 +25,10 @@ public interface PersonaService { // INICIO INTERFACE PERSONASERVICE;
     Persona findByIdService(Long id) throws PersonaNotFoundException;
 
     // save(ENTITY);
-    Persona saveService(Persona persona);
+    Persona saveService(Persona persona) throws PersonaInvalidException, PersonaAlreadyExistsException;
 
     // modifyById(ID, ENTITY);
-    Persona modifyByIdService(Long id, Persona persona) throws PersonaNotFoundException;
+    Persona modifyByIdService(Long id, Persona persona) throws PersonaInvalidException, PersonaNotFoundException;
 
     // deleteById(ID);
     void deleteByIdService(Long id) throws PersonaNotFoundException;

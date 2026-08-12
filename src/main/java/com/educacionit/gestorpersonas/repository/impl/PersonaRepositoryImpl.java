@@ -58,6 +58,23 @@ public class PersonaRepositoryImpl implements PersonaRepository { // INICIO CLAS
 
     }
 
+    // findByDni(DNI);
+    @Override
+    public Optional<Persona> findByDniRepository(String dni) {
+
+        for (Persona persona : this.listaPersonas) {
+
+            if (persona.getDni().getNumeroDni().equals(dni)) {
+
+                return Optional.of(persona);
+
+            }
+
+        }
+
+        return Optional.empty();
+    }
+
     // save(ENTITY);
     @Override
     public Persona saveRepository(Persona persona) {
