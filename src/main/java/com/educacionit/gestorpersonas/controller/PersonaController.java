@@ -24,6 +24,18 @@ import java.util.List;
 // IMPORTO PERSONA;
 import com.educacionit.gestorpersonas.model.Persona;
 
+// IMPORTO PERSONANOTFOUNDEXCEPTION;
+import com.educacionit.gestorpersonas.exception.PersonaNotFoundException;
+
+// IMPORTO PATHVARIABLE;
+import org.springframework.web.bind.annotation.PathVariable;
+
+// IMPORTO HTTPSTATUS;
+import org.springframework.http.HttpStatus;
+
+// IMPORT POSTMAPPING;
+import org.springframework.web.bind.annotation.PostMapping;
+
 @RestController
 @RequestMapping("/personas")
 public class PersonaController { // INICIO CLASE PERSONACONTROLLER;
@@ -48,8 +60,33 @@ public class PersonaController { // INICIO CLASE PERSONACONTROLLER;
     }
 
     // findById(ID);
+    @GetMapping("/{id}")
+    public ResponseEntity<?> findByIdController(@PathVariable Long id) {
+
+        try {
+
+            Persona personaController = this.personaService.findByIdService(id);
+
+            // RETURN HTTP 200 OK;
+            return ResponseEntity.ok(personaController);
+
+        } catch (IllegalArgumentException e) {
+
+            // RETURN HTTP 400 BAD REQUEST;
+            return ResponseEntity.badRequest().body(e.getMessage());
+
+        } catch (PersonaNotFoundException e) {
+
+            // RETURN HTTP 404 NOT FOUND;
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
+
+        }
+
+    }
 
     // save(ENTITY);
+    @PostMapping
+
 
     // modifyById(ID, ENTITY);
 
