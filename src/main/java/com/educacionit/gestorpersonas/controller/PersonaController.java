@@ -45,6 +45,12 @@ import com.educacionit.gestorpersonas.exception.PersonaInvalidException;
 // IMPORTO PERSONAALREADYEXISTSEXCEPTION;
 import com.educacionit.gestorpersonas.exception.PersonaAlreadyExistsException;
 
+// IMPORTO PUTMAPPING;
+import org.springframework.web.bind.annotation.PutMapping;
+
+// IMPORTO DELETEMAPPING;
+import org.springframework.web.bind.annotation.DeleteMapping;
+
 @RestController
 @RequestMapping("/personas")
 public class PersonaController { // INICIO CLASE PERSONACONTROLLER;
@@ -118,7 +124,58 @@ public class PersonaController { // INICIO CLASE PERSONACONTROLLER;
     }
 
     // modifyById(ID, ENTITY);
+    @PutMapping("/{id}")
+    public ResponseEntity<?> modifyByIdController(@PathVariable Long id, @RequestBody Persona persona) {
+
+        try {
+
+            Persona personaModificada = this.personaService.modifyByIdService(id, persona);
+
+            // RETURN HTTP 200 OK;
+            return ResponseEntity.status(HttpStatus.OK).body(personaModificada);
+
+        } catch (IllegalArgumentException e) {
+
+            // RETURN HTTP 400 BAD REQUEST;
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+
+        } catch (PersonaInvalidException e) {
+
+            // RETURN HTTP 400 BAD REQUEST;
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+
+        } catch (PersonaNotFoundException e) {
+
+            // RETURN HTTP 404 NOT FOUND;
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
+
+        }
+
+    }
 
     // deleteById(ID);
+    @DeleteMapping("/{id}")
+    public ResponseEntity<?> deleteByIdController(@PathVariable Long id) {
+
+        try {
+
+            this.personaService.deleteByIdService(id);
+
+            // RETURN HTTP 204 NO CONTENT;
+            return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
+
+        } catch (IllegalArgumentException e) {
+
+            // RETURN HTTP 400 BAD REQUEST;
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+
+        } catch (PersonaNotFoundException e) {
+
+            // RETURN HTTP 404 NOT FOUND;
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
+
+        }
+
+    }
 
 } // FINAL CLASE PERSONACONTROLLER;
