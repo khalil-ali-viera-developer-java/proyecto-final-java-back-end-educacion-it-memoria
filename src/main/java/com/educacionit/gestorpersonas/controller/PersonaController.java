@@ -36,6 +36,15 @@ import org.springframework.http.HttpStatus;
 // IMPORT POSTMAPPING;
 import org.springframework.web.bind.annotation.PostMapping;
 
+// IMPORTO REQUESTBODY;
+import org.springframework.web.bind.annotation.RequestBody;
+
+// IMPORTO PERSONAINVALIDEXCEPTION;
+import com.educacionit.gestorpersonas.exception.PersonaInvalidException;
+
+// IMPORTO PERSONAALREADYEXISTSEXCEPTION;
+import com.educacionit.gestorpersonas.exception.PersonaAlreadyExistsException;
+
 @RestController
 @RequestMapping("/personas")
 public class PersonaController { // INICIO CLASE PERSONACONTROLLER;
@@ -73,7 +82,7 @@ public class PersonaController { // INICIO CLASE PERSONACONTROLLER;
         } catch (IllegalArgumentException e) {
 
             // RETURN HTTP 400 BAD REQUEST;
-            return ResponseEntity.badRequest().body(e.getMessage());
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
 
         } catch (PersonaNotFoundException e) {
 
@@ -86,7 +95,27 @@ public class PersonaController { // INICIO CLASE PERSONACONTROLLER;
 
     // save(ENTITY);
     @PostMapping
+    public ResponseEntity<?> saveController(@RequestBody Persona persona) {
 
+        try {
+
+            Persona personaController = this.personaService.saveService(persona);
+
+            // RETURN HTTP 201 CREATED;
+            return ResponseEntity.status(HttpStatus.CREATED).body(personaController);
+
+        } catch (PersonaInvalidException e) {
+
+            // RETURN HTTP 400 BAD REQUEST;
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+
+        } catch (PersonaAlreadyExistsException e) {
+
+            // RETURN HTTP 409 CONFLICT;
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(e.getMessage());
+
+        }
+    }
 
     // modifyById(ID, ENTITY);
 
